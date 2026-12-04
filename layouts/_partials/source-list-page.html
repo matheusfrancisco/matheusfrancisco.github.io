@@ -1,0 +1,88 @@
+{{- $items := default (slice) .items -}}
+{{- $now := where $items "state" "now" -}}
+{{- $queue := sort (where $items "state" "queue") "added" "desc" -}}
+{{- $done := where $items "state" "done" -}}
+{{- $months := slice -}}
+{{- range $done }}{{ with .month }}{{ $months = $months | append . }}{{ end }}{{ end -}}
+{{- $months = sort ($months | uniq) "value" "desc" -}}
+{{- $newest := "" -}}
+{{- if gt (len $months) 0 }}{{ $newest = index $months 0 }}{{ end -}}
+{{- $earlier := slice -}}
+{{- if gt (len $months) 1 }}{{ $earlier = after 1 $months }}{{ end -}}
+{{- $earlierYears := slice -}}
+{{- range $earlier }}{{ $earlierYears = $earlierYears | append (substr . 0 4) }}{{ end -}}
+{{- $earlierYears = sort ($earlierYears | uniq) "value" "desc" -}}
+{{- $newestYear := "" -}}
+{{- if $newest }}{{ $newestYear = substr $newest 0 4 }}{{ end -}}
+{{- $cur := .page.Section -}}
+
+<header class="page-head">
+  <h1>{{ .title }}</h1>
+  <nav class="subnav" aria-label="Library">
+    <a href="{{ "/reading/" | relURL }}"{{ if eq $cur "reading" }} aria-current="page"{{ end }}>Reading</a>
+    <a href="{{ "/watching/" | relURL }}"{{ if eq $cur "watching" }} aria-current="page"{{ end }}>Watching</a>
+    <a href="{{ "/backlog/" | relURL }}"{{ if eq $cur "backlog" }} aria-current="page"{{ end }}>Backlog</a>
+  </nav>
+</header>
+
+{{- if eq (len $items) 0 -}}
+  <p class="quiet-note">Nothing logged yet.</p>
+{{- end -}}
+
+{{- if $now -}}
+<section class="group">
+  <div class="sec-head"><h2>{{ .nowLabel }}</h2><span>{{ len $now }}</span></div>
+  <ol class="list">{{ range $now }}{{ partial "source-row.html" (dict "item" . "anchor" true) }}{{ end }}</ol>
+</section>
+{{- end -}}
+
+{{- if $queue -}}
+<section class="group">
+  <div class="sec-head">
+    <h2>Next up</h2>
+    {{- if gt (len $queue) 5 -}}
+      <a href="{{ "/backlog/" | relURL }}">All {{ len $queue }} in backlog →</a>
+    {{- else -}}
+      <a href="{{ "/backlog/" | relURL }}">Backlog →</a>
+    {{- end -}}
+  </div>
+  <ol class="list">{{ range first 5 $queue }}{{ partial "source-row.html" (dict "item" . "anchor" true) }}{{ end }}</ol>
+</section>
+{{- end -}}
+
+{{- if $done -}}
+<section class="group">
+  <div class="sec-head"><h2>{{ .doneLabel }}</h2><span>{{ len $done }}</span></div>
+  {{- if $newest -}}
+    {{- $d := time.AsTime (printf "%s-01" $newest) -}}
+    <h3 class="sub-head"><a href="{{ printf "/months/%s/#%s" $newest .anchorTarget | relURL }}">{{ $d.Format "January 2006" }}</a></h3>
+    <ol class="list">{{ range where $done "month" $newest }}{{ partial "source-row.html" (dict "item" . "anchor" false) }}{{ end }}</ol>
+  {{- end -}}
+  {{- if $earlier -}}
+    <div class="earlier-wrap">
+      {{- range $earlierYears -}}
+        {{- $yr := . -}}
+        {{- $ym := slice -}}
+        {{- $yTotal := 0 -}}
+        {{- range $earlier -}}
+          {{- if hasPrefix . $yr -}}
+            {{- $ym = $ym | append . -}}
+            {{- $yTotal = add $yTotal (len (where $done "month" .)) -}}
+          {{- end -}}
+        {{- end -}}
+        <details class="year-fold"{{ if eq $yr $newestYear }} open{{ end }}>
+          <summary><span>{{ $yr }}</span><span class="fold-meta">{{ $yTotal }}</span></summary>
+          <ol class="list">
+            {{- range $ym -}}
+              {{- $m := . -}}
+              {{- $d := time.AsTime (printf "%s-01" $m) -}}
+              {{- $n := len (where $done "month" $m) -}}
+              <li class="row srow"><span class="row-title"><a href="{{ printf "/months/%s/#%s" $m $.anchorTarget | relURL }}">{{ $d.Format "January 2006" }}</a></span><span class="row-meta">{{ $n }}</span></li>
+            {{- end -}}
+          </ol>
+        </details>
+      {{- end -}}
+    </div>
+  {{- end -}}
+</section>
+{{- end -}}

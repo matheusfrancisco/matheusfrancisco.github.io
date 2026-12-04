@@ -1,0 +1,54 @@
+{{- $isTerm := eq .Kind "term" -}}
+<header class="page-head">
+  <h1>{{ if $isTerm }}{{ .Title }}{{ else }}Writing{{ end }}</h1>
+  {{- $topics := site.Taxonomies.topics.Alphabetical -}}
+  {{- $cur := . -}}
+  <nav class="subnav" aria-label="Writing views">
+    <a href="{{ "/writing/" | relURL }}"{{ if not $isTerm }} aria-current="page"{{ end }}>All</a>
+    {{- if le (len $topics) 6 -}}
+      {{- range $topics -}}
+        <a href="{{ .Page.RelPermalink }}"{{ if eq $cur.RelPermalink .Page.RelPermalink }} aria-current="page"{{ end }}>{{ .Page.LinkTitle }}</a>
+      {{- end -}}
+    {{- end -}}
+    <a href="{{ "/months/" | relURL }}">By month</a>
+  </nav>
+  {{- if gt (len $topics) 6 -}}
+  <details class="topics-fold"{{ if $isTerm }} open{{ end }}>
+    <summary>Topics ({{ len $topics }})</summary>
+    <nav class="topics-grid" aria-label="Topics">
+      {{- range $topics -}}
+        <a href="{{ .Page.RelPermalink }}"{{ if eq $cur.RelPermalink .Page.RelPermalink }} aria-current="page"{{ end }}>{{ .Page.LinkTitle }} <span>{{ .Count }}</span></a>
+      {{- end -}}
+    </nav>
+  </details>
+  {{- end -}}
+  {{- if and (not $isTerm) (gt (len .RegularPages) 0) -}}
+    <input type="search" class="search-input" data-writing-search data-index-url="{{ "/writing/index.json" | relURL }}" placeholder="Search notes…" aria-label="Search notes">
+    <p class="quiet-note" data-writing-status hidden aria-live="polite"></p>
+  {{- end -}}
+</header>
+
+<div data-archive-results hidden></div>
+
+<div data-archive-default>
+{{- if gt (len .RegularPages) 0 -}}
+  {{- $pager := .Paginate .RegularPages.ByDate.Reverse -}}
+  {{- range $pager.Pages.GroupByDate "2006" -}}
+    <section class="group">
+      <div class="sec-head"><h2>{{ .Key }}</h2><span>{{ len .Pages }}</span></div>
+      <ol class="list">
+        {{- range .Pages }}{{ partial "writing-row.html" (dict "page" .) }}{{ end -}}
+      </ol>
+    </section>
+  {{- end -}}
+  {{- if gt $pager.TotalPages 1 -}}
+  <nav class="pager" aria-label="Writing pages">
+    {{ with $pager.Prev }}<a href="{{ .URL }}" rel="prev">← Newer</a>{{ end }}
+    <span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+    {{ with $pager.Next }}<a href="{{ .URL }}" rel="next">Older →</a>{{ end }}
+  </nav>
+  {{- end -}}
+{{- else -}}
+  <p class="quiet-note">No notes published yet.</p>
+{{- end -}}
+</div>

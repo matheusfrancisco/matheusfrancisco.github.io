@@ -1,0 +1,73 @@
+{{ define "main" }}
+{{- $all := slice -}}
+{{- range where (default (slice) hugo.Data.reading.items) "state" "queue" -}}
+  {{- $all = $all | append (dict "id" .id "title" .title "kind" "read" "added" (default "2026-01-01" .added) "href" (or .notes .url "")) -}}
+{{- end -}}
+{{- range where (default (slice) hugo.Data.watching.items) "state" "queue" -}}
+  {{- $all = $all | append (dict "id" .id "title" .title "kind" "watch" "added" (default "2026-01-01" .added) "href" (or .notes .url "")) -}}
+{{- end -}}
+{{- range default (slice) hugo.Data.backlog.items -}}
+  {{- $all = $all | append (dict "id" "" "title" .title "kind" .kind "added" (default "2026-01-01" .added) "href" (default "" .url)) -}}
+{{- end -}}
+{{- $all = sort $all "added" "desc" -}}
+{{- $months := slice -}}
+{{- range $all }}{{ $months = $months | append (substr .added 0 7) }}{{ end -}}
+{{- $months = sort ($months | uniq) "value" "desc" -}}
+
+<header class="page-head">
+  <h1>Backlog</h1>
+  <nav class="subnav" aria-label="Library">
+    <a href="{{ "/reading/" | relURL }}">Reading</a>
+    <a href="{{ "/watching/" | relURL }}">Watching</a>
+    <a href="{{ "/backlog/" | relURL }}" aria-current="page">Backlog</a>
+  </nav>
+  {{- if gt (len $all) 0 -}}
+  <div class="kind-filter" data-source-filter role="group" aria-label="Filter by kind">
+    <button type="button" data-area-btn="all" aria-pressed="true">All</button>
+    <button type="button" data-area-btn="read" aria-pressed="false">Read</button>
+    <button type="button" data-area-btn="watch" aria-pressed="false">Watch</button>
+    <button type="button" data-area-btn="write" aria-pressed="false">Write</button>
+    <button type="button" data-area-btn="build" aria-pressed="false">Build</button>
+  </div>
+  {{- end -}}
+</header>
+
+{{- if eq (len $all) 0 -}}
+  <p class="quiet-note">Backlog is empty.</p>
+{{- end -}}
+
+{{- range $i, $m := $months -}}
+  {{- $d := time.AsTime (printf "%s-01" $m) -}}
+  {{- $group := slice -}}
+  {{- range $all }}{{ if hasPrefix .added $m }}{{ $group = $group | append . }}{{ end }}{{ end -}}
+  {{- if eq $i 0 -}}
+  <section class="group" data-filter-section>
+    <div class="sec-head"><h2>{{ $d.Format "January 2006" }}</h2><span>{{ len $group }}</span></div>
+    <ol class="list">
+      {{- range $group -}}
+        {{- $ad := time.AsTime .added -}}
+        <li class="row brow"{{ with .id }} id="{{ . }}"{{ end }} data-filter-val="{{ .kind }}">
+          <span class="row-date"><time datetime="{{ .added }}">{{ $ad.Format "02 Jan" }}</time></span>
+          <span class="row-title">{{ if .href }}<a href="{{ .href }}"{{ if hasPrefix .href "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span>
+          <span class="row-meta">{{ .kind }}</span>
+        </li>
+      {{- end -}}
+    </ol>
+  </section>
+  {{- else -}}
+  <details class="year-fold" data-filter-section data-default-closed>
+    <summary><span>{{ $d.Format "January 2006" }}</span><span class="fold-meta">{{ len $group }}</span></summary>
+    <ol class="list">
+      {{- range $group -}}
+        {{- $ad := time.AsTime .added -}}
+        <li class="row brow"{{ with .id }} id="{{ . }}"{{ end }} data-filter-val="{{ .kind }}">
+          <span class="row-date"><time datetime="{{ .added }}">{{ $ad.Format "02 Jan" }}</time></span>
+          <span class="row-title">{{ if .href }}<a href="{{ .href }}"{{ if hasPrefix .href "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span>
+          <span class="row-meta">{{ .kind }}</span>
+        </li>
+      {{- end -}}
+    </ol>
+  </details>
+  {{- end -}}
+{{- end -}}
+{{ end }}

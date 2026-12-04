@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="err-wrap">
+  {{ partial "sketch.html" "404" }}
+  <p class="err-code">404 · CRC mismatch</p>
+  <h1>This page never flushed to disk.</h1>
+  <p>Either the link moved, or the power went out before I wrote it. Start from the top of the notebook instead.</p>
+  <div class="err-links">
+    <a href="{{ "/" | relURL }}">← Home</a>
+    <a href="{{ "/writing/" | relURL }}">Writing</a>
+    <a href="{{ "/reading/" | relURL }}">Reading</a>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,3 @@
+{{ define "main" }}
+{{ partial "source-list-page.html" (dict "page" . "items" hugo.Data.reading.items "kicker" "Reading" "title" "Reading list" "nowLabel" "Reading now" "queueLabel" "Queue" "doneLabel" "Finished" "anchorTarget" "read") }}
+{{ end }}

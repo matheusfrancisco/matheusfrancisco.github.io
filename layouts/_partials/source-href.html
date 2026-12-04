@@ -1,0 +1,9 @@
+{{- $href := printf "/%s/#%s" .list .id -}}
+{{- if .notes -}}
+  {{- $href = .notes -}}
+{{- else if eq .state "queue" -}}
+  {{- $href = printf "/backlog/#%s" .id -}}
+{{- else if and (eq .state "done") .month -}}
+  {{- $href = printf "/months/%s/#%s" .month .id -}}
+{{- end -}}
+{{- return ($href | relURL) -}}

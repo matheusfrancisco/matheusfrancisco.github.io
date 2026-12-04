@@ -1,0 +1,8 @@
+{{- $map := dict -}}
+{{- range default (slice) hugo.Data.reading.items -}}
+  {{- $map = merge $map (dict .id (merge . (dict "list" "reading"))) -}}
+{{- end -}}
+{{- range default (slice) hugo.Data.watching.items -}}
+  {{- $map = merge $map (dict .id (merge . (dict "list" "watching"))) -}}
+{{- end -}}
+{{- return $map -}}

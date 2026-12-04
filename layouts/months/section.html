@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $allWriting := where site.RegularPages "Section" "writing" -}}
+{{- $readDone := where (default (slice) hugo.Data.reading.items) "state" "done" -}}
+{{- $watchDone := where (default (slice) hugo.Data.watching.items) "state" "done" -}}
+
+<header class="page-head">
+  <h1>Months</h1>
+  <nav class="subnav" aria-label="Writing views">
+    <a href="{{ "/writing/" | relURL }}">All writing</a>
+    <a href="{{ "/months/" | relURL }}" aria-current="page">By month</a>
+  </nav>
+</header>
+
+{{- if eq (len .RegularPages) 0 -}}
+  <p class="quiet-note">No monthly logs yet.</p>
+{{- end -}}
+
+{{- range $yi, $yg := .RegularPages.ByDate.Reverse.GroupByDate "2006" -}}
+  {{- $yW := 0 -}}{{- $yR := 0 -}}{{- $yV := 0 -}}
+  {{- range $yg.Pages -}}
+    {{- $m := .Params.month -}}
+    {{- range $allWriting }}{{ if eq (.Date.Format "2006-01") $m }}{{ $yW = add $yW 1 }}{{ end }}{{ end -}}
+    {{- $yR = add $yR (len (where $readDone "month" $m)) -}}
+    {{- $yV = add $yV (len (where $watchDone "month" $m)) -}}
+  {{- end -}}
+  <details class="year-fold months-fold"{{ if eq $yi 0 }} open{{ end }}>
+    <summary><span>{{ $yg.Key }}</span><span class="fold-meta">{{ $yW }} wrote · {{ $yR }} read · {{ $yV }} watched</span></summary>
+    <table class="mtable">
+      <tbody>
+        {{- range $yg.Pages -}}
+          {{- $m := .Params.month -}}
+          {{- $wCount := 0 -}}
+          {{- range $allWriting }}{{ if eq (.Date.Format "2006-01") $m }}{{ $wCount = add $wCount 1 }}{{ end }}{{ end -}}
+          {{- $rCount := len (where $readDone "month" $m) -}}
+          {{- $vCount := len (where $watchDone "month" $m) -}}
+          <tr>
+            <th scope="row"><a href="{{ .RelPermalink }}">{{ .Date.Format "January" }}</a></th>
+            <td>{{ if gt $wCount 0 }}<a href="{{ .RelPermalink }}#wrote">{{ $wCount }} wrote</a>{{ else }}<span class="zero">0</span>{{ end }}</td>
+            <td>{{ if gt $rCount 0 }}<a href="{{ .RelPermalink }}#read">{{ $rCount }} read</a>{{ else }}<span class="zero">0</span>{{ end }}</td>
+            <td>{{ if gt $vCount 0 }}<a href="{{ .RelPermalink }}#watched">{{ $vCount }} watched</a>{{ else }}<span class="zero">0</span>{{ end }}</td>
+          </tr>
+        {{- end -}}
+      </tbody>
+    </table>
+  </details>
+{{- end -}}
+{{ end }}

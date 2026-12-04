@@ -1,0 +1,20 @@
+baseURL = 'https://matheusfrancisco.com.br/'
+locale = 'en'
+title = 'Matheus Francisco'
+titleCaseStyle = 'firstupper'
+enableRobotsTXT = true
+disableKinds = ['taxonomy']
+# Requires Hugo >= 0.158.0. Preview: hugo server
+# Build for static hosting: hugo --minify (output: public/).
+# New article: hugo new content writing/my-article.md
+[pagination]
+  pagerSize = 20
+[taxonomies]
+  topic = 'topics'
+[params]
+  brand = 'chico'
+  description = 'I take databases, proxies, and language models apart to see where they break, then draw what I find.'
+  github = 'https://github.com/matheusfrancisco'
+  email = 'chico@matheusfrancisco.com.br'
+[markup.highlight]
+  noClasses = false

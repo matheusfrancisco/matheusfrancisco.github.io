@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- $active := where .RegularPages.ByWeight "Params.status" "active" -}}
+{{- $backlog := sort (where (default (slice) hugo.Data.backlog.items) "kind" "build") "added" "desc" -}}
+{{- $done := where .RegularPages.ByWeight "Params.status" "done" -}}
+
+<header class="page-head">
+  <h1>Projects</h1>
+  <p class="deck">{{ .Description }}</p>
+</header>
+
+{{- if and (not $active) (not $backlog) (not $done) -}}
+  <p class="quiet-note">No projects added yet.</p>
+{{- end -}}
+
+{{- if $active -}}
+<section class="group">
+  <div class="sec-head"><h2>Active</h2><span>{{ len $active }}</span></div>
+  <ol class="plist">
+    {{- range $active -}}
+      <li class="pitem" id="{{ .File.ContentBaseName }}">
+        <div class="phead">
+          <a class="ptitle" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with .Params.repo }}<a class="row-meta" href="{{ . }}" target="_blank" rel="noopener noreferrer">code ↗</a>{{ end }}
+        </div>
+        <p class="pdesc">{{ .Description }}</p>
+      </li>
+    {{- end -}}
+  </ol>
+</section>
+{{- end -}}
+
+{{- if $backlog -}}
+<section class="group" id="backlog">
+  <div class="sec-head"><h2>Backlog</h2><a href="{{ "/backlog/" | relURL }}">All backlog →</a></div>
+  <ol class="list">
+    {{- range $backlog -}}
+      {{- $item := . -}}
+      {{- $ad := time.AsTime (default "2026-01-01" .added) -}}
+      <li class="row srow">
+        <span class="row-title">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $item.title }}</a>{{ else }}{{ .title }}{{ end }}</span>
+        <span class="row-meta"><time datetime="{{ .added }}">{{ $ad.Format "02 Jan" }}</time></span>
+      </li>
+    {{- end -}}
+  </ol>
+</section>
+{{- end -}}
+
+{{- if $done -}}
+<section class="group">
+  <div class="sec-head"><h2>Finished</h2><span>{{ len $done }}</span></div>
+  <ol class="list">
+    {{- range $done -}}
+      <li class="row srow" id="{{ .File.ContentBaseName }}">
+        <span class="row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+        <span class="row-meta">{{ with .Params.repo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">code ↗</a>{{ else }}done{{ end }}</span>
+      </li>
+    {{- end -}}
+  </ol>
+</section>
+{{- end -}}
+{{ end }}

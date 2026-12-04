@@ -1,0 +1,14 @@
+{{- $item := .item -}}
+{{- $anchor := .anchor -}}
+<li class="row srow"{{ if $anchor }} id="{{ $item.id }}"{{ end }}>
+  <span class="row-title">
+    {{- if $item.notes -}}<a href="{{ $item.notes | relURL }}">{{ $item.title }}</a>
+    {{- else if $item.url -}}<a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer">{{ $item.title }} ↗</a>
+    {{- else -}}{{ $item.title }}{{- end -}}
+  </span>
+  <span class="row-meta">
+    {{- if $item.progress -}}{{ $item.progress }}
+    {{- else -}}{{ $item.by }}{{ with $item.year }}, {{ . }}{{ end }}
+    {{- end -}}
+  </span>
+</li>

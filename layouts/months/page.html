@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{- $m := .Params.month -}}
+{{- $wrote := slice -}}
+{{- range (where site.RegularPages "Section" "writing").ByDate.Reverse -}}
+  {{- if eq (.Date.Format "2006-01") $m }}{{ $wrote = $wrote | append . }}{{ end -}}
+{{- end -}}
+{{- $read := where (where (default (slice) hugo.Data.reading.items) "state" "done") "month" $m -}}
+{{- $watched := where (where (default (slice) hugo.Data.watching.items) "state" "done") "month" $m -}}
+{{- $allMonths := (where site.RegularPages "Section" "months").ByDate.Reverse -}}
+{{- $newer := false -}}
+{{- $older := false -}}
+{{- range $i, $mp := $allMonths -}}
+  {{- if eq $mp.Params.month $m -}}
+    {{- if gt $i 0 }}{{ $newer = index $allMonths (sub $i 1) }}{{ end -}}
+    {{- if lt (add $i 1) (len $allMonths) }}{{ $older = index $allMonths (add $i 1) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  <nav class="subnav" aria-label="Sections">
+    <a href="#wrote">Wrote ({{ len $wrote }})</a>
+    <a href="#read">Read ({{ len $read }})</a>
+    <a href="#watched">Watched ({{ len $watched }})</a>
+    <a href="{{ "/months/" | relURL }}">All months</a>
+  </nav>
+</header>
+
+<section class="group" id="wrote">
+  <div class="sec-head"><h2>Wrote</h2><span>{{ len $wrote }}</span></div>
+  {{- if $wrote -}}<ol class="list">{{ range $wrote }}{{ partial "writing-row.html" (dict "page" .) }}{{ end }}</ol>{{- else -}}<p class="quiet-note">None.</p>{{- end -}}
+</section>
+
+<section class="group" id="read">
+  <div class="sec-head"><h2>Read</h2><span>{{ len $read }}</span></div>
+  {{- if $read -}}<ol class="list">{{ range $read }}{{ partial "source-row.html" (dict "item" . "anchor" true) }}{{ end }}</ol>{{- else -}}<p class="quiet-note">None.</p>{{- end -}}
+</section>
+
+<section class="group" id="watched">
+  <div class="sec-head"><h2>Watched</h2><span>{{ len $watched }}</span></div>
+  {{- if $watched -}}<ol class="list">{{ range $watched }}{{ partial "source-row.html" (dict "item" . "anchor" true) }}{{ end }}</ol>{{- else -}}<p class="quiet-note">None.</p>{{- end -}}
+</section>
+
+<nav class="month-nav" aria-label="Adjacent months">
+  {{ with $newer }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+  {{ with $older }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{ end }}

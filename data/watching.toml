@@ -1,0 +1,15 @@
+# Talks, lectures, and courses. state: now | queue | done.
+# Done items carry month = 'YYYY-MM'; queued items carry added = 'YYYY-MM-DD'.
+#
+# [[items]]
+# id = 'cmu-15445'
+# title = 'CMU 15-445 · Database Systems'
+# short = 'CMU 15-445'
+# by = 'Carnegie Mellon University'
+# year = 2025
+# area = 'Databases'
+# state = 'now'
+# progress = 'lec 7/24'
+# url = 'https://15445.courses.cs.cmu.edu/'
+
+items = []

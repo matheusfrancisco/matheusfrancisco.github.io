@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  {{ if .Params.sample }}<meta name="robots" content="noindex">{{ end }}
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <script>try{var t=localStorage.getItem('chico-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <script src="{{ "js/site.js" | relURL }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <div class="holes" aria-hidden="true"><span></span><span></span><span></span></div>
+    {{ partial "header.html" . }}
+    <div class="nb-bar">
+      {{- if .IsHome -}}
+        <span>Subject · Databases, Proxies, LLMs</span><span>p. 01</span>
+      {{- else if and (eq .Section "writing") .IsPage -}}
+        <span>{{ delimit (default (slice "Notes") .Params.topics) " · " }}</span>
+        <span>{{ .Date.Format "02 Jan 2006" }}{{ with .Params.revisions }} · rev {{ add 1 (len .) }}{{ end }}</span>
+      {{- else -}}
+        <span>{{ .Title }}</span><span>notebook</span>
+      {{- end -}}
+    </div>
+    <main id="main">{{ block "main" . }}{{ end }}</main>
+    <div class="foot-rule"></div>
+    <footer>
+      <span class="foot-links"><a href="{{ "/months/" | relURL }}">Months</a> · <a href="{{ "/watching/" | relURL }}">Watching</a> · <a href="{{ "/backlog/" | relURL }}">Backlog</a></span>
+      <span class="foot-links colophon">sketched on graph paper · <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="mailto:{{ site.Params.email }}">Email</a></span>
+    </footer>
+  </div>
+</body>
+</html>
