@@ -1,26 +1,5 @@
-<!doctype html>
-
-<html>
-
-<head>
-  <title>Blog</title>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv='cache-control' content='no-cache'> 
-  <meta http-equiv='expires' content='0'> 
-  <meta http-equiv='pragma' content='no-cache'>
-  <link rel="stylesheet" href="./css/base.min.css">
-  <link rel="stylesheet" href="./css/output.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-clojure.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-clojure.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism.min.css">
-  
-</head>
-<body>
-  <main id="app"></main>
-  <script src="./js/main.js"></script>
-</body>
-
-</html>
+<!doctype html><html lang=en data-theme=light><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=color-scheme content="light dark"><meta name=description content="I take databases, proxies, and language models apart to see where they break, then draw what I find."><title>Matheus Francisco</title><script>try{var t=localStorage.getItem("chico-theme");(t==="dark"||t==="light")&&(document.documentElement.dataset.theme=t)}catch{}</script><link rel=stylesheet href=/css/site.css><script src=/js/site.js defer></script><meta name=generator content="Hugo 0.170.1"></head><body><a class=skip-link href=#main>Skip to content</a><div class=page><div class=holes aria-hidden=true><span></span><span></span><span></span></div><header class=site-header><a class=brand href=/><svg class="brand-nib" width="17" height="17" viewBox="0 0 22 22" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3l4 4L8 18 3 19l1-5z" fill="var(--wash-blue)" stroke="var(--link)" stroke-width="1.5"/><path d="M12.5 5.5l4 4" stroke="var(--link)" stroke-width="1.4"/></svg>chico</a><nav aria-label="Main navigation"><a href=/writing/ aria-current=page>Writing</a>
+<a href=/reading/>Reading</a>
+<a href=/projects/>Projects</a>
+<a href=/about/>About</a></nav><button class=theme-toggle type=button aria-label="Switch to dark theme" title="Switch theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></header><div class=nb-bar><span>Subject · Databases, Proxies, LLMs</span><span>p. 01</span></div><main id=main><section class="intro intro-sketch"><div class=intro-copy><h1>Matheus <span class=hl>Francisco</span></h1><p>I take databases, proxies, and language models apart to see where they break, then draw what I find.</p></div><div class=intro-art><svg class="sketch-svg" viewBox="0 0 330 185" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Painted sketch of a curious character peering through a magnifying glass at a split TCP packet"><path d="M32 28q136-10 272 1" stroke="var(--wash-blue)" stroke-width="26" opacity=".85"/><path d="M198 116q36-5 68 0" stroke="var(--wash-coral)" stroke-width="28"/><path d="M24 146q16-2 28 0" stroke="var(--wash-yellow)" stroke-width="22"/><path d="M256 154q26-3 48 0" stroke="var(--wash-mint)" stroke-width="16"/><path d="M24 14c74-4 212-3 284 1 4 11 3 23-2 31-70 2-156 1-174 1L120 62l-4-15c-32 0-70 0-92-2-4-9-3-22 0-31z" stroke="var(--link)" stroke-width="1.5"/><text x="39" y="34" font-family="Kalam, cursive" font-size="14.5" fill="var(--link)">wait... where did the other 4 bytes go?</text><path d="M22 130c10-1 20-1 28 0 1 10 0 21-1 30-9 1-19 1-26 0-1-10-1-20-1-30z" stroke="var(--fg)" stroke-width="1.6"/><path d="M50 135c11 0 11 16-1 16" stroke="var(--fg)" stroke-width="1.5"/><path d="M31 123c-3-7 4-11 1-18m9 17c-3-7 4-11 1-18" stroke="var(--red-pen)" stroke-width="1.45"/><circle cx="106" cy="92" r="13" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.7"/><circle cx="111" cy="90" r="3.6" fill="var(--wash-blue)" stroke="var(--fg)" stroke-width="1.2"/><circle cx="112" cy="90" r="1.1" fill="var(--fg)"/><path d="M103 90h4.5m2.5 8q4-2 6 0" stroke="var(--fg)" stroke-width="1.2"/><path d="M1e2 79q3-6 8-1 3-5 5 2" stroke="var(--fg)" stroke-width="1.35"/><path d="M104 105c-2 16-2 30-4 39m0 0-10 16m10-16 11 16" stroke="var(--fg)" stroke-width="1.7"/><path d="M103 118c12 4 21 5 31 3" stroke="var(--fg)" stroke-width="1.6"/><circle cx="147" cy="115" r="12.5" fill="var(--wash-blue)" stroke="var(--link)" stroke-width="1.8"/><path d="M142 110q4-3 9 0" stroke="var(--paper)" stroke-width="1.4"/><path d="M134 121l4-1" stroke="var(--fg)" stroke-width="2.5"/><path d="M165 117c10-4 18 1 28-1" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M197 101c25-2 48-1 69 1l-4 10 5 9-4 10c-21 1-44 0-66-1z" stroke="var(--red-pen)" stroke-width="1.7"/><text x="205" y="120" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11.5" fill="var(--red-pen)">hdr|SE</text><text x="275" y="120" font-family="Kalam, cursive" font-size="16" fill="var(--muted)">...?</text><path d="M254 145l50-1 1 16H253z" stroke="var(--fg)" stroke-width="1.45"/><path d="M260 136l40 1 1 7-42 1z" stroke="var(--muted)" stroke-width="1.25"/><text x="264" y="156" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" fill="var(--fg)">RAFT</text><path d="M8 162q157-3 310 1" stroke="var(--rule)" stroke-width="1.6"/></svg></div></section><section class=group aria-labelledby=writing-heading><div class=sec-head><h2 id=writing-heading>Writing</h2></div><p class=quiet-note>No notes published yet.</p></section></main><div class=foot-rule></div><footer><span class=foot-links><a href=/months/>Months</a> · <a href=/watching/>Watching</a> · <a href=/backlog/>Backlog</a></span>
+<span class="foot-links colophon">sketched on graph paper · <a href=https://github.com/matheusfrancisco target=_blank rel="noopener noreferrer">GitHub</a> · <a href=mailto:chico@matheusfrancisco.com.br>Email</a></span></footer></div></body></html>
