@@ -1,0 +1,20 @@
+{{- $srcMap := partial "source-lookup.html" . -}}
+{{- $out := slice -}}
+{{- range .RegularPages.ByDate.Reverse -}}
+  {{- $refs := slice -}}
+  {{- range default (slice) .Params.sources -}}
+    {{- with index $srcMap . }}{{ $refs = $refs | append (.short | default .title) }}{{ end -}}
+  {{- end -}}
+  {{- $topics := slice -}}
+  {{- range .GetTerms "topics" }}{{ $topics = $topics | append .LinkTitle }}{{ end -}}
+  {{- $out = $out | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "dateLabel" (.Date.Format "02 Jan 2006")
+    "stage" (default "" .Params.stage)
+    "topics" $topics
+    "refs" $refs
+  ) -}}
+{{- end -}}
+{{- $out | jsonify -}}

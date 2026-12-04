@@ -1,0 +1,111 @@
+{{ define "main" }}
+{{- $srcMap := partial "source-lookup.html" . -}}
+{{- if eq .Layout "about" -}}
+  {{- $rNow := where (default (slice) hugo.Data.reading.items) "state" "now" -}}
+  {{- $wNow := where (default (slice) hugo.Data.watching.items) "state" "now" -}}
+  {{- $pNow := where (where site.RegularPages "Section" "projects").ByWeight "Params.status" "active" -}}
+  <article>
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="deck">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose">{{ .Content }}</div>
+    {{- if or $rNow $wNow $pNow -}}
+    <section class="group">
+      <div class="sec-head"><h2>Now</h2></div>
+      <dl class="facts">
+        {{- if $rNow -}}
+        <dt>Reading</dt>
+        <dd>{{ range $i, $s := $rNow }}{{ if gt $i 0 }}, {{ end }}<a href="{{ partial "source-href.html" (index $srcMap $s.id) }}">{{ $s.short | default $s.title }}</a>{{ with $s.progress }} ({{ . }}){{ end }}{{ end }}</dd>
+        {{- end -}}
+        {{- if $wNow -}}
+        <dt>Watching</dt>
+        <dd>{{ range $i, $s := $wNow }}{{ if gt $i 0 }}, {{ end }}<a href="{{ "/watching/" | relURL }}#{{ $s.id }}">{{ $s.short | default $s.title }}</a>{{ with $s.progress }} ({{ . }}){{ end }}{{ end }}</dd>
+        {{- end -}}
+        {{- if $pNow -}}
+        <dt>Building</dt>
+        <dd>{{ range $i, $p := $pNow }}{{ if gt $i 0 }}, {{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ end }}</dd>
+        {{- end -}}
+      </dl>
+    </section>
+    {{- end -}}
+    <section class="group">
+      <div class="sec-head"><h2>Elsewhere</h2></div>
+      <dl class="facts">
+        <dt>GitHub</dt><dd><a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">{{ strings.TrimPrefix "https://" site.Params.github }} ↗</a></dd>
+        <dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd>
+      </dl>
+    </section>
+  </article>
+
+{{- else if eq .Section "projects" -}}
+  {{- $slug := .File.ContentBaseName -}}
+  {{- $related := (where (where site.RegularPages "Section" "writing") "Params.project" $slug).ByDate.Reverse -}}
+  <article>
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="deck">{{ . }}</p>{{ end }}
+      <p class="art-meta">
+        <span>{{ .Params.status }}</span>
+        {{ with .Params.repo }}· <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ strings.TrimPrefix "https://" . }} ↗</a>{{ end }}
+      </p>
+    </header>
+    <div class="prose">{{ .Content }}</div>
+    {{- with $related -}}
+    <section class="group">
+      <div class="sec-head"><h2>Related writing</h2></div>
+      <ol class="list">{{ range . }}{{ partial "writing-row.html" (dict "page" .) }}{{ end }}</ol>
+    </section>
+    {{- end -}}
+    {{- with .Params.sources -}}
+    <section class="group">
+      <div class="sec-head"><h2>Related reading</h2></div>
+      <ol class="list">{{ range . }}{{ with index $srcMap . }}{{ partial "source-row.html" (dict "item" . "anchor" false) }}{{ end }}{{ end }}</ol>
+    </section>
+    {{- end -}}
+    <p class="back-link"><a href="{{ "/projects/" | relURL }}">← Projects</a></p>
+  </article>
+
+{{- else -}}
+  {{- $revs := default (slice) .Params.revisions -}}
+  <article>
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      <p class="art-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+        {{ with .Params.stage }} · {{ . }}{{ end }}
+        {{ if gt (len $revs) 0 }} · rev {{ add 1 (len $revs) }}{{ end }}
+      </p>
+    </header>
+    {{ if .Params.sample }}<p class="quiet-note">Sample note for layout preview.</p>{{ end }}
+    <div class="prose">{{ .Content }}</div>
+
+    {{- with .Params.sources -}}
+    <section class="art-sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ol>
+        {{- range . -}}
+          {{- with index $srcMap . -}}
+            <li id="src-{{ .id }}">{{ strings.TrimSuffix "." .by }}. <a href="{{ partial "source-href.html" . }}">{{ .title }}</a>{{ with .year }}. {{ . }}{{ end }}.</li>
+          {{- end -}}
+        {{- end -}}
+      </ol>
+    </section>
+    {{- end -}}
+
+    {{- with $revs -}}
+    <section class="revisions" aria-labelledby="revisions-heading">
+      <h2 id="revisions-heading">Revisions</h2>
+      <ol>
+        <li><span class="rnum">rev 1</span><span>First written ({{ $.Date.Format "02 Jan 2006" }})</span></li>
+        {{- range $i, $r := . -}}
+          {{- $d := time.AsTime $r.date -}}
+          <li><span class="rnum">rev {{ add $i 2 }}</span><span>{{ $r.note }} <time datetime="{{ $d.Format "2006-01-02" }}">({{ $d.Format "02 Jan 2006" }})</time></span></li>
+        {{- end -}}
+      </ol>
+    </section>
+    {{- end -}}
+    <p class="back-link"><a href="{{ "/writing/" | relURL }}">← Writing</a></p>
+  </article>
+{{- end -}}
+{{ end }}

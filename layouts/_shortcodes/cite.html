@@ -1,0 +1,4 @@
+{{- $id := .Get 0 -}}
+{{- $n := 0 -}}
+{{- range $i, $s := default (slice) .Page.Params.sources }}{{ if eq $s $id }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
+{{- if gt $n 0 -}}<a class="cite" href="#src-{{ $id }}" aria-label="Source {{ $n }}">{{ $n }}</a>{{- end -}}

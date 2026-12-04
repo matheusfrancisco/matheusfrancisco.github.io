@@ -1,0 +1,16 @@
+# Papers and books. state: now | queue | done.
+# Done items carry month = 'YYYY-MM'; queued items carry added = 'YYYY-MM-DD'.
+#
+# [[items]]
+# id = 'raft'
+# title = 'In Search of an Understandable Consensus Algorithm'
+# short = 'Raft'
+# by = 'Ongaro & Ousterhout'
+# year = 2014
+# area = 'Distributed systems'
+# state = 'now'
+# progress = 'sec 5/11'
+# url = 'https://raft.github.io/raft.pdf'
+# notes = '/writing/notes-on-raft/'
+
+items = []

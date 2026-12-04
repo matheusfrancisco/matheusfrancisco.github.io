@@ -1,0 +1,2 @@
+# Add a 'YYYY-MM' string to extra_months if a month has writing with zero finished reading or watching.
+extra_months = []

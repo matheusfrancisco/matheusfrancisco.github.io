@@ -1,0 +1,14 @@
+{{- $months := slice -}}
+{{- range default (slice) hugo.Data.reading.items }}{{ with .month }}{{ $months = $months | append . }}{{ end }}{{ end -}}
+{{- range default (slice) hugo.Data.watching.items }}{{ with .month }}{{ $months = $months | append . }}{{ end }}{{ end -}}
+{{- range default (slice) hugo.Data.study.extra_months }}{{ $months = $months | append . }}{{ end -}}
+{{- range $months | uniq | sort -}}
+  {{- $d := time.AsTime (printf "%s-01" .) -}}
+  {{- $.AddPage (dict
+    "kind" "page"
+    "path" .
+    "title" ($d.Format "January 2006")
+    "dates" (dict "date" $d)
+    "params" (dict "month" .)
+  ) -}}
+{{- end -}}

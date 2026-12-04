@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $posts := (where site.RegularPages "Section" "writing").ByDate.Reverse -}}
+<section class="intro intro-sketch">
+  <div class="intro-copy">
+    {{- $parts := split site.Title " " -}}
+    <h1>{{ if gt (len $parts) 1 }}{{ delimit (first (sub (len $parts) 1) $parts) " " }} <span class="hl">{{ index $parts (sub (len $parts) 1) }}</span>{{ else }}{{ site.Title }}{{ end }}</h1>
+    <p>{{ site.Params.description }}</p>
+  </div>
+  <div class="intro-art">{{ partial "sketch.html" "desk" }}</div>
+</section>
+
+<section class="group" aria-labelledby="writing-heading">
+  <div class="sec-head">
+    <h2 id="writing-heading">Writing</h2>
+    {{- if gt (len $posts) 0 }}<a href="{{ "/writing/" | relURL }}">All {{ len $posts }} →</a>{{ end -}}
+  </div>
+  {{- if gt (len $posts) 0 -}}
+    {{ if where $posts "Params.sample" true }}<p class="quiet-note">Sample notes for layout preview.</p>{{ end }}
+    <ol class="list">
+      {{- range first 6 $posts }}{{ partial "writing-row.html" (dict "page" .) }}{{ end -}}
+    </ol>
+  {{- else -}}
+    <p class="quiet-note">No notes published yet.</p>
+  {{- end -}}
+</section>
+{{ end }}

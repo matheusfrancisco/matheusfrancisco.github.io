@@ -1,0 +1,10 @@
+# Ideas to write or build (queued papers/talks come from reading.toml & watching.toml).
+# kind: write | build. added: 'YYYY-MM-DD'.
+#
+# [[items]]
+# kind = 'write'
+# title = 'Half-closed TCP connections in a proxy'
+# area = 'Proxies'
+# added = '2026-12-03'
+
+items = []

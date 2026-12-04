@@ -1,0 +1,5 @@
+{{- $p := .page -}}
+<li class="row">
+  <span class="row-date"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "02 Jan" }}</time></span>
+  <span class="row-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ if eq $p.Params.stage "rough" }} <span class="note-tag">rough</span>{{ end }}</span>
+</li>
